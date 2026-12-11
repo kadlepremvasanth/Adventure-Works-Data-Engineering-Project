@@ -1,0 +1,17 @@
+{
+	"name": "SQL script 1",
+	"properties": {
+		"content": {
+			"query": "CREATE DATABASE SCOPED CREDENTIAL CRED_PREM\nWITH\n    IDENTITY = 'managed Identity'\n\nCREATE EXTERNAL DATA SOURCE  source_sliver\nwith \n(\n    LOCATION ='https://awstoragelakep.blob.core.windows.net/sliver',\n    CREDENTIAL = CRED_PREM\n)\n\nCREATE EXTERNAL DATA SOURCE  source_gold\nwith \n(\n    LOCATION ='https://awstoragelakep.blob.core.windows.net/gold',\n    CREDENTIAL = CRED_PREM\n)\n\nCREATE EXTERNAL FILE FORMAT format_parquet\nwith \n(\n    FORMAT_TYPE = PARQUET,\n    DATA_COMPRESSION = 'org.apache.hadoop.io.compress.SnappyCodec'\n)\n\n--- EXTERNAL TABLE \n-------------------\n \nCREATE EXTERNAL TABLE gold.extsales\nWITH\n(\n    LOCATION = 'extsales',\n    DATA_SOURCE = source_gold,\n    FILE_FORMAT = format_parquet,\n)\nAS\nSELECT * FROM gold.sales\n\n\n\nSELECT * from gold.extsales\n\n\n\n\n\n\n",
+			"metadata": {
+				"language": "sql"
+			},
+			"currentConnection": {
+				"databaseName": "awdatabase",
+				"poolName": "Built-in"
+			},
+			"resultLimit": 5000
+		},
+		"type": "SqlQuery"
+	}
+}

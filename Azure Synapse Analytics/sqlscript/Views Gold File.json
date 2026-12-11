@@ -1,0 +1,17 @@
+{
+	"name": "Views Gold File",
+	"properties": {
+		"content": {
+			"query": "------------------------\n-- CREATE VIEW CALENDAR\n\nCREATE VIEW gold.calendar\nAS\nSELECT \n    * \nFROM \n    OPENROWSET\n        (\n            BULK 'https://awstoragelakep.blob.core.windows.net/sliver/AdventureWorks_Calendar/',\n            FORMAT = 'PARQUET'\n        ) AS QUER1;\n\n\n------------------------\n-- CREATE VIEW CUSTOMERS\n\nCREATE VIEW gold.customers\nas \nSELECT * FROM\n       OPENROWSET(\n        BULK'https://awstoragelakep.blob.core.windows.net/sliver/AdventureWorks_Customers/',\n        FORMAT = 'PARQUET'\n       ) AS QUER1;\n------------------------\n-- CREATE VIEW PRODUCTS\n\nCREATE VIEW gold.PRODUCTS\nAS \nSELECT * FROM OPENROWSET\n(BULK'https://awstoragelakep.blob.core.windows.net/sliver/AdventureWorks_Products/',\n FORMAT = 'PARQUET'\n)AS QUER1;\n\n------------------------\n-- CREATE VIEW RETURNS\nCREATE VIEW gold.RETURS\nAS \nSELECT * FROM OPENROWSET\n(\n    BULK'https://awstoragelakep.blob.core.windows.net/sliver/AdventureWorks_returns/',\n    FORMAT = 'PARQUET'\n) AS QUERY1;\n    ------------------------\n-- CREATE VIEW SALES\n------------------------\nCREATE VIEW gold.sales\nAS \nSELECT * FROM OPENROWSET\n(\n    BULK'https://awstoragelakep.blob.core.windows.net/sliver/AdventureWorks_Sales/',\n    FORMAT ='PARQUET'\n)AS QUERY1;\n------------------------\n-- CREATE VIEW SUBCAT\n------------------------\nCREATE VIEW gold.SUBCAT\nAS \nSELECT * FROM OPENROWSET\n(BULK'https://awstoragelakep.blob.core.windows.net/sliver/AdventureWorks_subcategories/',\nFORMAT ='PARQUET'\n) AS QUERY1;\n------------------------\n-- CREATE VIEW TERRITORIES\n------------------------\nCREATE VIEW gold.territories\nAS\nSELECT \n    * \nFROM \n    OPENROWSET\n        (\n            BULK 'https://awstoragelakep.blob.core.windows.net/sliver/AdventureWorks_territories/',\n            FORMAT ='PARQUET'\n        ) AS QUERY1;\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+			"metadata": {
+				"language": "sql"
+			},
+			"currentConnection": {
+				"databaseName": "awdatabase",
+				"poolName": "Built-in"
+			},
+			"resultLimit": 5000
+		},
+		"type": "SqlQuery"
+	}
+}
