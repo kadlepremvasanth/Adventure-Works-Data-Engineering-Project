@@ -1,0 +1,16 @@
+{
+	"name": "adf-awproject-premvasanth",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "southindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "66466e76-4b67-4b39-867f-368c9c77e187",
+		"tenantId": "ac6e9d8a-a208-4be3-a4aa-3c053eca4f21"
+	}
+}
